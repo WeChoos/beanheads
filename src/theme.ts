@@ -24,6 +24,18 @@ export const colors = {
       base: '#754437',
       shadow: '#6B3D34',
     },
+    pale: {
+      base: '#FFE6D5',
+      shadow: '#F4C7B0',
+    },
+    olive: {
+      base: '#DDB07F',
+      shadow: '#C99A68',
+    },
+    deep: {
+      base: '#5A3329',
+      shadow: '#4C2A22',
+    },
   },
   hair: {
     blonde: {
@@ -53,6 +65,26 @@ export const colors = {
     pink: {
       base: '#D69AC7',
       shadow: '#C683B4',
+    },
+    auburn: {
+      base: '#A4472B',
+      shadow: '#8C3A22',
+    },
+    darkBrown: {
+      base: '#6B4330',
+      shadow: '#583625',
+    },
+    grey: {
+      base: '#BDB8B4',
+      shadow: '#A39D98',
+    },
+    purple: {
+      base: '#9B7BD0',
+      shadow: '#8565BB',
+    },
+    green: {
+      base: '#72C08F',
+      shadow: '#5DA97A',
     },
   },
   lipColors: {

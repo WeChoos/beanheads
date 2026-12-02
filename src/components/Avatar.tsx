@@ -32,6 +32,18 @@ import * as Helmet from '../components/hats/Helmet'
 import * as Crown from '../components/hats/Crown'
 import * as Cap from '../components/hats/Cap'
 import * as Pirate from '../components/hats/Pirate'
+import { Mustache } from './facialHair/Mustache'
+import { Goatee } from './facialHair/Goatee'
+import { LongBeard } from './facialHair/LongBeard'
+import { BeautySpot, EyePatch, Freckles, Hoops, Studs } from './faceDetails/FaceDetails'
+import * as CurlyHair from '../components/hair/CurlyHair'
+import * as LongWavyHair from '../components/hair/LongWavyHair'
+import * as LocsHair from '../components/hair/LocsHair'
+import * as BraidsHair from '../components/hair/BraidsHair'
+import * as SpaceBunsHair from '../components/hair/SpaceBunsHair'
+import * as ManBunHair from '../components/hair/ManBunHair'
+import * as UndercutHair from '../components/hair/UndercutHair'
+import * as CornrowsHair from '../components/hair/CornrowsHair'
 
 import { Scar } from './marks/Scar'
 
@@ -110,12 +122,23 @@ export const hairMap = {
   bob: BobCut,
   ponytail: PonytailHair,
   mohawk: MohawkHair,
+  curly: CurlyHair,
+  longWavy: LongWavyHair,
+  braids: BraidsHair,
+  locs: LocsHair,
+  undercut: UndercutHair,
+  spaceBuns: SpaceBunsHair,
+  manBun: ManBunHair,
+  cornrows: CornrowsHair,
 }
 
 export const facialHairMap = {
   none: Noop,
   stubble: StubbleBeard,
   mediumBeard: MediumBeard,
+  mustache: Mustache,
+  goatee: Goatee,
+  longBeard: LongBeard,
 }
 
 export const clothingMap = {
@@ -156,6 +179,16 @@ export const markMap = {
   scar: Scar,
 }
 
+/** Second accessory slot, worn with glasses. Never picked at random. */
+export const faceDetailMap = {
+  none: Noop,
+  freckles: Freckles,
+  beautySpot: BeautySpot,
+  studs: Studs,
+  hoops: Hoops,
+  eyePatch: EyePatch,
+}
+
 export const bodyMap = {
   male: Chest,
   female: Breasts,
@@ -169,6 +202,7 @@ function selectRandomKey<T extends {}>(object: T) {
 
 export type HatType = keyof typeof hatMap
 export type MarkType = keyof typeof markMap
+export type FaceDetailType = keyof typeof faceDetailMap
 
 export interface AvatarProps {
   skinTone?: keyof typeof colors.skin
@@ -182,6 +216,8 @@ export interface AvatarProps {
   hat?: HatType
   /** Face mark (survivor cosmetic). Defaults to 'none'. */
   mark?: MarkType
+  /** Second accessory slot. Defaults to 'none'. */
+  faceDetail?: FaceDetailType
   body?: keyof typeof bodyMap
 
   hairColor?: keyof typeof colors.hair
@@ -209,6 +245,7 @@ export const Avatar = React.forwardRef<unknown, AvatarProps>(
       accessory = selectRandomKey(accessoryMap),
       hat = selectRandomKey(randomHatMap),
       mark = 'none',
+      faceDetail = 'none',
       body = selectRandomKey(bodyMap),
 
       hairColor = selectRandomKey(colors.hair),
@@ -236,6 +273,7 @@ export const Avatar = React.forwardRef<unknown, AvatarProps>(
     const Accessory = accessoryMap[accessory]
     const Hat = hatMap[hat]
     const Mark = markMap[mark] || Noop
+    const FaceDetail = faceDetailMap[faceDetail] || Noop
     const Body = bodyMap[body]
 
     return (
@@ -252,6 +290,7 @@ export const Avatar = React.forwardRef<unknown, AvatarProps>(
           graphic={Noop}
           hat={Hat}
           mark={Mark}
+          faceDetail={FaceDetail}
           body={Body}
           hatColor={hatColor}
           hairColor={hairColor}

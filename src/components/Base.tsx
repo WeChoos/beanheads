@@ -29,6 +29,8 @@ interface BaseProps {
   accessory: React.ComponentType
   graphic: React.ComponentType
   mark?: React.ComponentType
+  /** Second accessory slot (freckles, earrings, eye patch...), under the hair. */
+  faceDetail?: React.ComponentType
   hat: {
     Front: React.ComponentType<ClothingProps & HatProps>
     Back: React.ComponentType<ClothingProps & HatProps>
@@ -68,6 +70,7 @@ export const Base = React.forwardRef<unknown, BaseProps>(
       accessory: Accessory,
       graphic: Graphic,
       mark: Mark = Noop,
+      faceDetail: FaceDetail = Noop,
       hat = { Front: Noop, Back: Noop },
       body,
 
@@ -212,6 +215,7 @@ export const Base = React.forwardRef<unknown, BaseProps>(
           <Eyes withLashes={lashes} />
           <Mouth lipColor={lipColor} />
           <Mark />
+          <FaceDetail />
           {faceMask && <FaceMask color={faceMaskColor} />}
           <FrontHair hairColor={hairColor} hasHat={FrontHat !== Noop} />
           <Eyebrows />
