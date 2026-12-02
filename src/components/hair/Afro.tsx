@@ -72,3 +72,5 @@ export const Front = ({ hairColor }: HairProps) => {
 }
 
 export const hatScale = 0
+/** Scale for wardrobe hats, which stay visible on this hair. */
+export const wardrobeHatScale = 1.2
