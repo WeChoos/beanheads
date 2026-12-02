@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/WeChoos/beanheads/compare/v1.2.0...v1.3.0) (2026-12-02)
+
+
+### Features
+
+* new hairstyles, beards, face details, hair colors and skin tones ([#5](https://github.com/WeChoos/beanheads/issues/5)) ([f5984fa](https://github.com/WeChoos/beanheads/commit/f5984fa0c6096e9867ff8ce9e14336087dca3183))
+
 ## [1.2.0](https://github.com/WeChoos/beanheads/compare/v1.1.0...v1.2.0) (2026-12-02)
 
 
