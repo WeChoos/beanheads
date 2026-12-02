@@ -27,6 +27,13 @@ import * as MohawkHair from '../components/hair/MohawkHair'
 
 import * as Beanie from '../components/hats/Beanie'
 import * as Turban from '../components/hats/Turban'
+import * as Bandana from '../components/hats/Bandana'
+import * as Helmet from '../components/hats/Helmet'
+import * as Crown from '../components/hats/Crown'
+import * as Cap from '../components/hats/Cap'
+import * as Pirate from '../components/hats/Pirate'
+
+import { Scar } from './marks/Scar'
 
 import * as Chest from '../components/bodies/Chest'
 import * as Breasts from '../components/bodies/Breasts'
@@ -127,10 +134,26 @@ export const accessoryMap = {
   shades: Shades,
 }
 
-export const hatMap = {
+/** Hats a random avatar may pick: the original set only. */
+const randomHatMap = {
   none: { Front: Noop, Back: Noop },
   beanie: Beanie,
   turban: Turban,
+}
+
+export const hatMap = {
+  ...randomHatMap,
+  bandana: Bandana,
+  helmet: Helmet,
+  crown: Crown,
+  cap: Cap,
+  pirate: Pirate,
+}
+
+/** Survivor marks drawn on the face. Never picked at random. */
+export const markMap = {
+  none: Noop,
+  scar: Scar,
 }
 
 export const bodyMap = {
@@ -144,6 +167,9 @@ function selectRandomKey<T extends {}>(object: T) {
   ]
 }
 
+export type HatType = keyof typeof hatMap
+export type MarkType = keyof typeof markMap
+
 export interface AvatarProps {
   skinTone?: keyof typeof colors.skin
   eyes?: keyof typeof eyesMap
@@ -153,7 +179,9 @@ export interface AvatarProps {
   facialHair?: keyof typeof facialHairMap
   clothing?: keyof typeof clothingMap
   accessory?: keyof typeof accessoryMap
-  hat?: keyof typeof hatMap
+  hat?: HatType
+  /** Face mark (survivor cosmetic). Defaults to 'none'. */
+  mark?: MarkType
   body?: keyof typeof bodyMap
 
   hairColor?: keyof typeof colors.hair
@@ -179,7 +207,8 @@ export const Avatar = React.forwardRef<unknown, AvatarProps>(
       facialHair = selectRandomKey(facialHairMap),
       clothing = selectRandomKey(clothingMap),
       accessory = selectRandomKey(accessoryMap),
-      hat = selectRandomKey(hatMap),
+      hat = selectRandomKey(randomHatMap),
+      mark = 'none',
       body = selectRandomKey(bodyMap),
 
       hairColor = selectRandomKey(colors.hair),
@@ -206,6 +235,7 @@ export const Avatar = React.forwardRef<unknown, AvatarProps>(
     const Clothing = clothingMap[clothing]
     const Accessory = accessoryMap[accessory]
     const Hat = hatMap[hat]
+    const Mark = markMap[mark] || Noop
     const Body = bodyMap[body]
 
     return (
@@ -221,6 +251,7 @@ export const Avatar = React.forwardRef<unknown, AvatarProps>(
           accessory={Accessory}
           graphic={Noop}
           hat={Hat}
+          mark={Mark}
           body={Body}
           hatColor={hatColor}
           hairColor={hairColor}

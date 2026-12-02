@@ -23,13 +23,16 @@ interface BaseProps {
     Front: React.ComponentType<HairProps>
     Back: React.ComponentType<HairProps>
     hatScale?: number
+    wardrobeHatScale?: number
   }
   facialHair: React.ComponentType<FacialHairProps>
   accessory: React.ComponentType
   graphic: React.ComponentType
+  mark?: React.ComponentType
   hat: {
     Front: React.ComponentType<ClothingProps & HatProps>
     Back: React.ComponentType<ClothingProps & HatProps>
+    wardrobe?: boolean
   }
   body: {
     Front: React.ComponentType<BodyProps>
@@ -64,6 +67,7 @@ export const Base = React.forwardRef<unknown, BaseProps>(
       clothing = { Front: Noop, Back: Noop },
       accessory: Accessory,
       graphic: Graphic,
+      mark: Mark = Noop,
       hat = { Front: Noop, Back: Noop },
       body,
 
@@ -84,8 +88,12 @@ export const Base = React.forwardRef<unknown, BaseProps>(
   ) => {
     const { skin } = useTheme()
 
-    const { Front: FrontHair, Back: BackHair, hatScale } = hair
-    const { Front: FrontHat, Back: BackHat } = hat
+    const { Front: FrontHair, Back: BackHair } = hair
+    const { Front: FrontHat, Back: BackHat, wardrobe = false } = hat
+    const hatScale =
+      wardrobe && hair.wardrobeHatScale !== undefined
+        ? hair.wardrobeHatScale
+        : hair.hatScale
     const { Front: FrontBody, Back: BackBody } = body
     const {
       Front: ClothingFront,
@@ -203,6 +211,7 @@ export const Base = React.forwardRef<unknown, BaseProps>(
           {!faceMask && <FacialHair color={hairColor} />}
           <Eyes withLashes={lashes} />
           <Mouth lipColor={lipColor} />
+          <Mark />
           {faceMask && <FaceMask color={faceMaskColor} />}
           <FrontHair hairColor={hairColor} hasHat={FrontHat !== Noop} />
           <Eyebrows />
