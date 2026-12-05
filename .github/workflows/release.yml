@@ -11,6 +11,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   release-please:
+    # Public repo: GitHub-hosted minutes are free here, and the org's self-hosted runners refuse
+    # public repos (a fork PR could otherwise run anyone's code on them).
     runs-on: ubuntu-latest
     permissions:
       contents: write
