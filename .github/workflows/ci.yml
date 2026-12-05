@@ -12,7 +12,9 @@ concurrency:
 jobs:
   build-test:
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ${{ vars.CI_RUNNER || 'self-hosted' }}
+    # Public repo: GitHub-hosted minutes are free here, and the org's self-hosted runners refuse
+    # public repos (a fork PR could otherwise run anyone's code on them).
+    runs-on: ubuntu-latest
     permissions:
       contents: read
     steps:
