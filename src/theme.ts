@@ -130,11 +130,46 @@ export const colors = {
       base: '#D67070',
       shadow: '#C46565',
     },
+    yellow: {
+      base: '#F6D364',
+      shadow: '#E3BC48',
+    },
+    orange: {
+      base: '#F0A05A',
+      shadow: '#DC8A44',
+    },
+    pink: {
+      base: '#EFA3C0',
+      shadow: '#DB8AA9',
+    },
+    purple: {
+      base: '#A58AD6',
+      shadow: '#8F73C2',
+    },
+    grey: {
+      base: '#B9B4B0',
+      shadow: '#A29C97',
+    },
+    navy: {
+      base: '#4E6A9E',
+      shadow: '#405A8A',
+    },
   },
   bgColors: {
     blue: '#85c5e5',
     green: '#89D86F',
     red: '#ED9191',
+  },
+  /** Avatar backgrounds a player picks (field `background`); 'none' leaves it transparent. */
+  backgrounds: {
+    sky: '#BFE3F5',
+    mint: '#BFE8C9',
+    sun: '#FBE29A',
+    coral: '#F7B7A8',
+    rose: '#F6C6D8',
+    lilac: '#D8C8F0',
+    sand: '#EADBC2',
+    night: '#3B3550',
   },
   outline: '#592d3d',
   white: '#ffffff',

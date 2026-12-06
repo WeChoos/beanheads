@@ -1,5 +1,5 @@
 import React from 'react'
-import { G, Path, Svg } from '../primitives'
+import { G, Path, Rect, Svg } from '../primitives'
 import { colors } from '../theme'
 import { useTheme } from '../themeContext'
 import { Noop } from '../utils/Noop'
@@ -14,6 +14,7 @@ import { HatProps } from './hats/types'
 import { EyeProps } from './eyes/types'
 import { DressShirt } from './clothing/DressShirt'
 import { FaceMask } from './FaceMask'
+import { FrameProps } from './Frame'
 
 interface BaseProps {
   eyes: React.ComponentType<EyeProps>
@@ -29,6 +30,12 @@ interface BaseProps {
   accessory: React.ComponentType
   graphic: React.ComponentType
   mark?: React.ComponentType
+  /** Background color: fills the circle (mask) or the whole square (no mask). */
+  backdrop?: string
+  /** Frame around the circle: behind the head in the circle (mask), on top otherwise. */
+  frame?: React.ComponentType<FrameProps>
+  /** Shoulder pet, drawn over everything. */
+  pet?: React.ComponentType
   /** Second accessory slot (freckles, earrings, eye patch...), under the hair. */
   faceDetail?: React.ComponentType
   hat: {
@@ -44,6 +51,8 @@ interface BaseProps {
     Front: React.ComponentType<ClothingProps>
     Back: React.ComponentType<ClothingProps>
     braStraps?: boolean
+    /** Color of the body's front layer when the clothing wears something under it (overalls). */
+    innerColor?: (color: keyof typeof colors.clothing) => keyof typeof colors.clothing
   }
 
   clothingColor: keyof typeof colors.clothing
@@ -70,6 +79,9 @@ export const Base = React.forwardRef<unknown, BaseProps>(
       accessory: Accessory,
       graphic: Graphic,
       mark: Mark = Noop,
+      backdrop,
+      frame: Frame = Noop,
+      pet: Pet = Noop,
       faceDetail: FaceDetail = Noop,
       hat = { Front: Noop, Back: Noop },
       body,
@@ -102,6 +114,7 @@ export const Base = React.forwardRef<unknown, BaseProps>(
       Front: ClothingFront,
       Back: ClothingBack,
       braStraps = true,
+      innerColor,
     } = clothing
 
     return (
@@ -113,8 +126,12 @@ export const Base = React.forwardRef<unknown, BaseProps>(
         {...rest}
       >
         {mask && <Mask id="mask" />}
+        {!mask && backdrop && (
+          <Rect x={0} y={0} width={1000} height={990} fill={backdrop} />
+        )}
         <G mask={mask ? `url(#mask)` : undefined}>
-          {mask && <BgCircle circleColor={circleColor} />}
+          {mask && <BgCircle circleColor={circleColor} color={backdrop} />}
+          {mask && <Frame cx={500} cy={630.16} r={312} />}
           <BackHat color={hatColor} scale={hatScale} />
           <BackHair hairColor={hairColor} hasHat={FrontHat !== Noop} />
           <Path
@@ -205,7 +222,11 @@ export const Base = React.forwardRef<unknown, BaseProps>(
           {!(ClothingFront === Noop && ClothingBack === Noop) && (
             <FrontBody
               clothingColor={
-                ClothingBack === DressShirt ? 'white' : clothingColor
+                innerColor
+                  ? innerColor(clothingColor)
+                  : ClothingBack === DressShirt
+                  ? 'white'
+                  : clothingColor
               }
               braStraps={braStraps}
             />
@@ -221,7 +242,9 @@ export const Base = React.forwardRef<unknown, BaseProps>(
           <Eyebrows />
           <FrontHat color={hatColor} scale={hatScale} />
           <Accessory />
+          <Pet />
         </G>
+        {!mask && <Frame cx={500} cy={495} r={470} />}
       </Svg>
     )
   },
