@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/WeChoos/beanheads/compare/v1.3.0...v1.4.0) (2026-12-06)
+
+
+### Features
+
+* paid hats, clothes, shirt motifs, backgrounds, frames, survivor marks and shoulder pets ([#8](https://github.com/WeChoos/beanheads/issues/8)) ([db22a22](https://github.com/WeChoos/beanheads/commit/db22a22c9a83923767158413ae6da18591db8d7b))
+
 ## [1.3.0](https://github.com/WeChoos/beanheads/compare/v1.2.0...v1.3.0) (2026-12-02)
 
 
