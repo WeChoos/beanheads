@@ -32,6 +32,14 @@ import * as Helmet from '../components/hats/Helmet'
 import * as Crown from '../components/hats/Crown'
 import * as Cap from '../components/hats/Cap'
 import * as Pirate from '../components/hats/Pirate'
+import * as Beret from '../components/hats/Beret'
+import * as CowboyHat from '../components/hats/CowboyHat'
+import * as TopHat from '../components/hats/TopHat'
+import * as WitchHat from '../components/hats/WitchHat'
+import * as ChefHat from '../components/hats/ChefHat'
+import * as Headphones from '../components/hats/Headphones'
+import * as FlowerCrown from '../components/hats/FlowerCrown'
+import * as CatEars from '../components/hats/CatEars'
 import { Mustache } from './facialHair/Mustache'
 import { Goatee } from './facialHair/Goatee'
 import { LongBeard } from './facialHair/LongBeard'
@@ -46,6 +54,17 @@ import * as UndercutHair from '../components/hair/UndercutHair'
 import * as CornrowsHair from '../components/hair/CornrowsHair'
 
 import { Scar } from './marks/Scar'
+import { Plaster, Stitches, StarTattoo, WarPaint } from './marks/MilestoneMarks'
+import { Cat, Parrot } from './pets/Pets'
+import { GoldFrame, InkFrame, RainbowFrame, SilverFrame, StarsFrame } from './Frame'
+import {
+  FlowerGraphic,
+  HeartGraphic,
+  LightningGraphic,
+  MoonGraphic,
+  SkullGraphic,
+  StarGraphic,
+} from './clothingGraphic/Motifs'
 
 import * as Chest from '../components/bodies/Chest'
 import * as Breasts from '../components/bodies/Breasts'
@@ -79,6 +98,10 @@ import { TinyGlasses } from './accessories/TinyGlasses'
 import { VNeck } from './clothing/VNeck'
 import { Tongue } from './mouths/Tongue'
 import { DressShirt } from './clothing/DressShirt'
+import * as Hoodie from './clothing/Hoodie'
+import * as Sweater from './clothing/Sweater'
+import * as Jacket from './clothing/Jacket'
+import * as Overalls from './clothing/Overalls'
 
 export const eyesMap = {
   normal: NormalEyes,
@@ -147,6 +170,10 @@ export const clothingMap = {
   vneck: { Back: VNeck, Front: Noop },
   tankTop: { Back: TankTop, Front: Noop },
   dress: Dress,
+  hoodie: Hoodie,
+  sweater: Sweater,
+  jacket: Jacket,
+  overalls: Overalls,
 }
 
 export const accessoryMap = {
@@ -171,12 +198,54 @@ export const hatMap = {
   crown: Crown,
   cap: Cap,
   pirate: Pirate,
+  beret: Beret,
+  cowboy: CowboyHat,
+  topHat: TopHat,
+  witch: WitchHat,
+  chef: ChefHat,
+  headphones: Headphones,
+  flowerCrown: FlowerCrown,
+  catEars: CatEars,
 }
 
 /** Survivor marks drawn on the face. Never picked at random. */
 export const markMap = {
   none: Noop,
   scar: Scar,
+  plaster: Plaster,
+  warPaint: WarPaint,
+  stitches: Stitches,
+  starTattoo: StarTattoo,
+}
+
+/** Frames around the avatar circle. Never picked at random. */
+export const frameMap = {
+  none: Noop,
+  gold: GoldFrame,
+  silver: SilverFrame,
+  ink: InkFrame,
+  stars: StarsFrame,
+  rainbow: RainbowFrame,
+}
+
+/** Shoulder pets. Never picked at random. */
+export const petMap = {
+  none: Noop,
+  cat: Cat,
+  parrot: Parrot,
+}
+
+export type BackgroundType = 'none' | keyof typeof colors.backgrounds
+
+/** Shirt motifs (t-shirt, v-neck, tank top, shirt, hoodie, sweater). Never picked at random. */
+export const graphicMap = {
+  none: Noop,
+  star: StarGraphic,
+  heart: HeartGraphic,
+  flower: FlowerGraphic,
+  moon: MoonGraphic,
+  lightning: LightningGraphic,
+  skull: SkullGraphic,
 }
 
 /** Second accessory slot, worn with glasses. Never picked at random. */
@@ -203,6 +272,9 @@ function selectRandomKey<T extends {}>(object: T) {
 export type HatType = keyof typeof hatMap
 export type MarkType = keyof typeof markMap
 export type FaceDetailType = keyof typeof faceDetailMap
+export type GraphicType = keyof typeof graphicMap
+export type FrameType = keyof typeof frameMap
+export type PetType = keyof typeof petMap
 
 export interface AvatarProps {
   skinTone?: keyof typeof colors.skin
@@ -218,6 +290,14 @@ export interface AvatarProps {
   mark?: MarkType
   /** Second accessory slot. Defaults to 'none'. */
   faceDetail?: FaceDetailType
+  /** Shirt motif. Defaults to 'none'. */
+  graphic?: GraphicType
+  /** Background color behind the avatar. Defaults to 'none' (transparent, or circleColor in the circle). */
+  background?: BackgroundType
+  /** Frame around the avatar circle. Defaults to 'none'. */
+  frame?: FrameType
+  /** Pet on the shoulder. Defaults to 'none'. */
+  pet?: PetType
   body?: keyof typeof bodyMap
 
   hairColor?: keyof typeof colors.hair
@@ -246,6 +326,10 @@ export const Avatar = React.forwardRef<unknown, AvatarProps>(
       hat = selectRandomKey(randomHatMap),
       mark = 'none',
       faceDetail = 'none',
+      graphic = 'none',
+      background = 'none',
+      frame = 'none',
+      pet = 'none',
       body = selectRandomKey(bodyMap),
 
       hairColor = selectRandomKey(colors.hair),
@@ -274,6 +358,11 @@ export const Avatar = React.forwardRef<unknown, AvatarProps>(
     const Hat = hatMap[hat]
     const Mark = markMap[mark] || Noop
     const FaceDetail = faceDetailMap[faceDetail] || Noop
+    const Graphic = graphicMap[graphic] || Noop
+    const Frame = frameMap[frame] || Noop
+    const Pet = petMap[pet] || Noop
+    const backdrop =
+      background !== 'none' ? colors.backgrounds[background] : undefined
     const Body = bodyMap[body]
 
     return (
@@ -287,7 +376,10 @@ export const Avatar = React.forwardRef<unknown, AvatarProps>(
           facialHair={FacialHair}
           clothing={Clothing}
           accessory={Accessory}
-          graphic={Noop}
+          graphic={Graphic}
+          backdrop={backdrop}
+          frame={Frame}
+          pet={Pet}
           hat={Hat}
           mark={Mark}
           faceDetail={FaceDetail}
