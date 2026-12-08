@@ -56,8 +56,13 @@ jobs:
             process.exit(1);
           ' "$VER" "$LATEST" || { echo "::error::$NAME $VER is not above the latest published $LATEST"; exit 1; }
           echo "Publishing $NAME $VER (latest published: $LATEST)"
+      # No CI runs on pull requests (2026-12-08): the checks run here, before anything is published.
       - name: Build
         run: npm run build
+      - name: Test
+        run: npm test
+        env:
+          CI: "true"
       - name: Publish
         run: npm publish
         env:
