@@ -56,14 +56,17 @@ import * as CornrowsHair from '../components/hair/CornrowsHair'
 import { Scar } from './marks/Scar'
 import { Plaster, Stitches, StarTattoo, WarPaint } from './marks/MilestoneMarks'
 import { Cat, Parrot } from './pets/Pets'
-import { GoldFrame, InkFrame, RainbowFrame, SilverFrame, StarsFrame } from './Frame'
+import { GoldFrame, HollyFrame, InkFrame, PumpkinsFrame, RainbowFrame, SilverFrame, StarsFrame, WavesFrame } from './Frame'
 import {
   FlowerGraphic,
   HeartGraphic,
   LightningGraphic,
   MoonGraphic,
+  PumpkinGraphic,
   SkullGraphic,
+  SnowflakeGraphic,
   StarGraphic,
+  SunGraphic,
 } from './clothingGraphic/Motifs'
 
 import * as Chest from '../components/bodies/Chest'
@@ -226,6 +229,9 @@ export const frameMap = {
   ink: InkFrame,
   stars: StarsFrame,
   rainbow: RainbowFrame,
+  pumpkins: PumpkinsFrame,
+  holly: HollyFrame,
+  waves: WavesFrame,
 }
 
 /** Shoulder pets. Never picked at random. */
@@ -246,6 +252,9 @@ export const graphicMap = {
   moon: MoonGraphic,
   lightning: LightningGraphic,
   skull: SkullGraphic,
+  pumpkin: PumpkinGraphic,
+  snowflake: SnowflakeGraphic,
+  sun: SunGraphic,
 }
 
 /** Second accessory slot, worn with glasses. Never picked at random. */
