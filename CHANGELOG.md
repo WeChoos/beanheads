@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.0](https://github.com/WeChoos/beanheads/compare/v1.4.0...v1.5.0) (2026-12-09)
+
+
+### Features
+
+* seasonal motifs and frames (B44) ([#14](https://github.com/WeChoos/beanheads/issues/14)) ([54f55f9](https://github.com/WeChoos/beanheads/commit/54f55f9586a14ebb14eea598d698b8051962bf61))
+
 ## [1.4.0](https://github.com/WeChoos/beanheads/compare/v1.3.0...v1.4.0) (2026-12-06)
 
 
