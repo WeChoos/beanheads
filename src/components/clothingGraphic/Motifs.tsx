@@ -84,3 +84,75 @@ export const MoonGraphic = () => (
     fill="#F6E7A4"
   />
 )
+
+// Seasonal motifs (B44): sold only during their season, kept for good once bought.
+
+/** Halloween: a carved pumpkin. */
+export const PumpkinGraphic = () => {
+  const { colors } = useTheme()
+  return (
+    <G>
+      <Path
+        d={`M${CX + 2},${CY - 40}C${CX + 4},${CY - 52} ${CX + 12},${CY - 60} ${CX + 22},${CY - 62}`}
+        fill="none"
+        stroke="#4F7A3A"
+        strokeLinecap="round"
+        strokeWidth={10}
+      />
+      <Outlined
+        d={`M${CX},${CY - 40}C${CX + 30},${CY - 52} ${CX + 62},${CY - 36} ${CX + 62},${CY + 2}C${CX + 62},${CY + 40} ${CX + 30},${CY + 52} ${CX},${CY + 44}C${CX - 30},${CY + 52} ${CX - 62},${CY + 40} ${CX - 62},${CY + 2}C${CX - 62},${CY - 36} ${CX - 30},${CY - 52} ${CX},${CY - 40}Z`}
+        fill="#F0A05A"
+      />
+      <Path
+        d={`M${CX},${CY - 38}C${CX - 14},${CY - 18} ${CX - 14},${CY + 24} ${CX},${CY + 42}M${CX},${CY - 38}C${CX + 14},${CY - 18} ${CX + 14},${CY + 24} ${CX},${CY + 42}`}
+        fill="none"
+        stroke="#C9742F"
+        strokeWidth={5}
+      />
+      <Path d={`M${CX - 32},${CY - 4}L${CX - 18},${CY - 20}L${CX - 8},${CY - 4}Z`} fill={colors.outline} />
+      <Path d={`M${CX + 32},${CY - 4}L${CX + 18},${CY - 20}L${CX + 8},${CY - 4}Z`} fill={colors.outline} />
+      <Path
+        d={`M${CX - 34},${CY + 12}L${CX - 20},${CY + 26}L${CX - 8},${CY + 16}L${CX + 4},${CY + 28}L${CX + 16},${CY + 16}L${CX + 34},${CY + 12}C${CX + 26},${CY + 34} ${CX - 26},${CY + 34} ${CX - 34},${CY + 12}Z`}
+        fill={colors.outline}
+      />
+    </G>
+  )
+}
+
+/** Christmas: a six-branch snowflake. */
+export const SnowflakeGraphic = () => {
+  const { colors } = useTheme()
+  const arm = (a: number) => {
+    const rad = (a * Math.PI) / 180
+    const at = (r: number, off = 0) => {
+      const b = rad + off
+      return `${(CX + Math.sin(b) * r).toFixed(1)},${(CY - Math.cos(b) * r).toFixed(1)}`
+    }
+    return `M${CX},${CY}L${at(54)}M${at(30)}L${at(42, 0.38)}M${at(30)}L${at(42, -0.38)}`
+  }
+  const d = [0, 60, 120, 180, 240, 300].map(arm).join('')
+  return (
+    <G>
+      <Path d={d} fill="none" stroke={colors.outline} strokeLinecap="round" strokeWidth={18} />
+      <Path d={d} fill="none" stroke="#DDF0FA" strokeLinecap="round" strokeWidth={8} />
+      <Circle cx={CX} cy={CY} r={10} fill="#DDF0FA" stroke={colors.outline} strokeWidth={6} />
+    </G>
+  )
+}
+
+/** Summer: a sun with rays. */
+export const SunGraphic = () => {
+  const { colors } = useTheme()
+  const rays = Array.from({ length: 8 }, (_, i) => {
+    const a = (Math.PI / 4) * i
+    const p = (r: number, off: number) =>
+      `${(CX + Math.cos(a + off) * r).toFixed(1)},${(CY + Math.sin(a + off) * r).toFixed(1)}`
+    return `M${p(36, -0.22)}L${p(58, 0)}L${p(36, 0.22)}Z`
+  }).join('')
+  return (
+    <G>
+      <Path d={rays} fill="#F0A05A" stroke={colors.outline} strokeLinejoin="round" strokeWidth={7} />
+      <Circle cx={CX} cy={CY} r={32} fill="#F6C445" stroke={colors.outline} strokeWidth={8} />
+    </G>
+  )
+}
