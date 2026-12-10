@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/WeChoos/beanheads/compare/v1.5.0...v1.6.0) (2026-12-10)
+
+
+### Features
+
+* frames are the avatar's rim, thicker and readable at small sizes ([#16](https://github.com/WeChoos/beanheads/issues/16)) ([ec28895](https://github.com/WeChoos/beanheads/commit/ec28895413f14ad97c09fc7636ba6f833f23705b))
+
 ## [1.5.0](https://github.com/WeChoos/beanheads/compare/v1.4.0...v1.5.0) (2026-12-09)
 
 
