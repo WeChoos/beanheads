@@ -32,7 +32,7 @@ interface BaseProps {
   mark?: React.ComponentType
   /** Background color: fills the circle (mask) or the whole square (no mask). */
   backdrop?: string
-  /** Frame around the circle: behind the head in the circle (mask), on top otherwise. */
+  /** Frame: behind the head in the circle (mask); otherwise the round avatar's rim, on top, with the character inset. */
   frame?: React.ComponentType<FrameProps>
   /** Shoulder pet, drawn over everything. */
   pet?: React.ComponentType
@@ -66,6 +66,13 @@ interface BaseProps {
   faceMask: boolean
   lashes: boolean
 }
+
+/**
+ * A worn frame is the rim of the round avatar (outer edge 495, the circle a round thumbnail
+ * clips to). The character shrinks a little inside it so the band does not eat the hat.
+ */
+const FRAMED_SCALE = 0.82
+const FRAMED_INSET = `translate(${500 * (1 - FRAMED_SCALE)} ${495 * (1 - FRAMED_SCALE)}) scale(${FRAMED_SCALE})`
 
 export const Base = React.forwardRef<unknown, BaseProps>(
   (
@@ -102,6 +109,7 @@ export const Base = React.forwardRef<unknown, BaseProps>(
     ref,
   ) => {
     const { skin } = useTheme()
+    const framed = Frame !== Noop
 
     const { Front: FrontHair, Back: BackHair } = hair
     const { Front: FrontHat, Back: BackHat, wardrobe = false } = hat
@@ -129,9 +137,12 @@ export const Base = React.forwardRef<unknown, BaseProps>(
         {!mask && backdrop && (
           <Rect x={0} y={0} width={1000} height={990} fill={backdrop} />
         )}
-        <G mask={mask ? `url(#mask)` : undefined}>
+        <G
+          mask={mask ? `url(#mask)` : undefined}
+          transform={framed && !mask ? FRAMED_INSET : undefined}
+        >
           {mask && <BgCircle circleColor={circleColor} color={backdrop} />}
-          {mask && <Frame cx={500} cy={630.16} r={312} />}
+          {mask && <Frame cx={500} cy={630.16} r={306} />}
           <BackHat color={hatColor} scale={hatScale} />
           <BackHair hairColor={hairColor} hasHat={FrontHat !== Noop} />
           <Path
@@ -244,7 +255,7 @@ export const Base = React.forwardRef<unknown, BaseProps>(
           <Accessory />
           <Pet />
         </G>
-        {!mask && <Frame cx={500} cy={495} r={470} />}
+        {!mask && <Frame cx={500} cy={495} r={447} />}
       </Svg>
     )
   },
