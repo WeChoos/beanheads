@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/WeChoos/beanheads/compare/v1.6.0...v1.7.0) (2026-12-16)
+
+
+### Features
+
+* masculine hair styles and a reworked mohawk ([#19](https://github.com/WeChoos/beanheads/issues/19)) ([96f10f5](https://github.com/WeChoos/beanheads/commit/96f10f549859ae755de30b294809b0e0775c5051))
+
 ## [1.6.0](https://github.com/WeChoos/beanheads/compare/v1.5.0...v1.6.0) (2026-12-10)
 
 
