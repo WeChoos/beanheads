@@ -2,52 +2,30 @@ import React from 'react'
 import { Path } from '../../primitives'
 import { useTheme } from '../../themeContext'
 import { HairProps } from './types'
+import { Noop } from '../../utils/Noop'
 
-export const Back = () => <></>
+export const Back = Noop
 
-/** Short sides (implied) with a tall center strip. */
-export const Front = ({ hairColor }: HairProps) => {
-  const { colors, skin } = useTheme()
+// Shaved sides (a light tint on the skin) and a centered crest of spikes, front view.
+const SIDES =
+  'M240,468C250,330 360,236 500,233C640,236 750,330 760,468Q720,380 640,356L360,356Q280,380 240,468Z'
+const CREST =
+  'M432,346L420,270Q382,240 362,190Q408,206 432,222Q414,150 424,96Q458,136 470,180Q480,110 500,50Q520,110 530,180Q542,136 576,96Q586,150 568,222Q592,206 638,190Q618,240 580,270L568,346Q500,330 432,346Z'
+const CREST_SHADE = 'M432,346L420,270Q382,240 362,190Q408,206 432,222Q414,150 424,96Q458,136 470,180Q462,270 474,338Q450,340 432,346Z'
+// Under a hat: only the strip at the front shows.
+const STRIP = 'M432,346Q428,300 440,264L560,264Q572,300 568,346Q500,330 432,346Z'
+
+export const Front = ({ hairColor, hasHat }: HairProps) => {
+  const { colors } = useTheme()
   const { base, shadow } = colors.hair[hairColor]
-
+  const crest = hasHat ? STRIP : CREST
   return (
     <>
-      <Path
-        d="M558.73,399.34c-12.86,24-60,37.44-63.83,31.42-4.29-6.73,37.85-55.32,13.9-106.14"
-        fill={skin.shadow}
-      />
-      <Path
-        d="M384,418c12-88,52-142,116-142s104,54,116,142c-36-8-72-12-116-12S420,410,384,418Z"
-        fill={skin.shadow}
-        opacity={0.75}
-      />
-      <Path
-        d="M468,395c4-48,28-92,32-138,4-46,12-88,32-118s48-38,68-38,48,8,68,38,28,72,32,118,28,90,32,138c-24-10-52-15-82-15s-58,5-82,15Z"
-        fill={base}
-      />
-      <Path
-        d="M512,118c8,32,12,72,16,118,6,58,14,112,24,162"
-        fill="none"
-        stroke={shadow}
-        strokeWidth={28}
-        strokeLinecap="round"
-        opacity={0.45}
-      />
-      <Path
-        d="M468,395c4-48,28-92,32-138,4-46,12-88,32-118s48-38,68-38,48,8,68,38,28,72,32,118,28,90,32,138c-24-10-52-15-82-15s-58,5-82,15Z"
-        fill="none"
-        stroke={colors.outline}
-        strokeMiterlimit={10}
-        strokeWidth={12}
-      />
-      <Path
-        d="M502,128c-6,28-10,62-12,98s-2,72,4,108"
-        fill="none"
-        stroke={colors.white}
-        strokeWidth={10}
-        strokeLinecap="round"
-        opacity={0.35}
-      />
+      <Path d={SIDES} fill={base} opacity={0.4} />
+      <Path d={crest} fill={base} />
+      {!hasHat && <Path d={CREST_SHADE} fill={shadow} />}
+      <Path d={crest} fill="none" stroke={colors.outline} strokeWidth={12} strokeLinejoin="round" />
+      {!hasHat && <Path d="M512,120Q522,220 520,320" fill="none" stroke={colors.white} strokeWidth={10} strokeLinecap="round" opacity={0.5} />}
     </>
   )
 }

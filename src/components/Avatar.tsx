@@ -52,6 +52,12 @@ import * as SpaceBunsHair from '../components/hair/SpaceBunsHair'
 import * as ManBunHair from '../components/hair/ManBunHair'
 import * as UndercutHair from '../components/hair/UndercutHair'
 import * as CornrowsHair from '../components/hair/CornrowsHair'
+import * as SidePartHair from '../components/hair/SidePartHair'
+import * as QuiffHair from '../components/hair/QuiffHair'
+import * as FadeHair from '../components/hair/FadeHair'
+import * as SpikyHair from '../components/hair/SpikyHair'
+import * as SlickedBackHair from '../components/hair/SlickedBackHair'
+import * as CurtainsHair from '../components/hair/CurtainsHair'
 
 import { Scar } from './marks/Scar'
 import { Plaster, Stitches, StarTattoo, WarPaint } from './marks/MilestoneMarks'
@@ -156,6 +162,12 @@ export const hairMap = {
   spaceBuns: SpaceBunsHair,
   manBun: ManBunHair,
   cornrows: CornrowsHair,
+  sidePart: SidePartHair,
+  quiff: QuiffHair,
+  fade: FadeHair,
+  spiky: SpikyHair,
+  slickedBack: SlickedBackHair,
+  curtains: CurtainsHair,
 }
 
 export const facialHairMap = {
